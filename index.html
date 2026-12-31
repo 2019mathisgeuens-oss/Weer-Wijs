@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weerwijs</title>
+<meta name="description" content="Zes weerdiensten naast elkaar, gecombineerd en vergeleken met het echte weer.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Weerwijs">
+<meta name="theme-color" content="#1268C9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="scherm" aria-live="off"></main>
+<nav id="tabs" aria-label="Schermen" hidden>
+  <button type="button" data-tab="vandaag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Vandaag</button>
+  <button type="button" data-tab="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M4 12h16M4 17h12"/></svg>Week</button>
+  <button type="button" data-tab="bronnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Bronnen</button>
+</nav>
+<dialog id="blad" aria-labelledby="bladkop"></dialog>
+<noscript>Weerwijs heeft JavaScript nodig om de voorspellingen op te halen.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
