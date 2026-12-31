@@ -170,7 +170,8 @@ function vandaagScherm(r) {
     ${bronTabel(tabelDag, ids, best)}
     ${best && tabelDag.bronnen[best] ? `<p class="klein">Bovenaan staat de bron die hier het vaakst klopt.</p>` : ''}</section>
   ${luchtDeel(r)}
-  <footer><p class="klein">Bijgewerkt om ${klok(w.op)}</p><button type="button" class="knop" data-doe="vernieuw" ${staat.bezig ? 'disabled' : ''}>${staat.bezig ? 'Bezig…' : 'Vernieuwen'}</button></footer>`;
+  <footer><p class="klein">Bijgewerkt om ${klok(w.op)}</p><button type="button" class="knop" data-doe="vernieuw" ${staat.bezig ? 'disabled' : ''}>${staat.bezig ? 'Bezig…' : 'Vernieuwen'}</button></footer>
+  <section class="naarwidget"><button type="button" class="knop breed" data-doe="widget">Widget op je beginscherm zetten</button></section>`;
 }
 
 function uurKnop(u, i, r, toon) {
@@ -291,6 +292,36 @@ function uurBlad(tijd) {
   ${Object.keys(w.bron).filter((id) => typeof w.bron[id].temp[i] === 'number').map((id) => { const b = w.bron[id]; return `<tr>${bronCel(id, BRON[id].wie)}${weerCel(W.soort(b.code[i]), nacht)}<td>${gr(b.temp[i])}</td><td>${mm(b.regen[i])}</td><td>${getal(b.wind[i])}</td></tr>`; }).join('')}</tbody></table><p class="klein">Wind in km/u.</p>`);
 }
 
+let widgetCode = null;
+async function widgetBlad() {
+  openBlad(`<h2 id="bladkop">Widget op je beginscherm</h2>
+  <p>De widget draait in de gratis app Scriptable. Eén keer instellen, daarna ververst hij vanzelf.</p>
+  <ol class="stappen">
+    <li><strong>Installeer Scriptable</strong><a class="knop breed" href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Openen in de App Store</a></li>
+    <li><strong>Kopieer de widget</strong><button type="button" class="knop breed blauw" id="kopieer" data-doe="kopieer" disabled>Laden…</button><p id="kopieermelding" role="status"></p></li>
+    <li><strong>Plak hem in Scriptable</strong><p>Tik rechtsboven op <b>+</b>, hou het lege scherm ingedrukt en kies <b>Plak</b>. Tik bovenaan op de naam en maak er <b>Weerwijs</b> van.</p></li>
+    <li><strong>Start hem één keer</strong><p>Tik onderaan op het driehoekje en sta je locatie toe. Je ziet de widget. Tik daarna op <b>Done</b>.</p></li>
+    <li><strong>Zet hem op je beginscherm</strong><p>Hou een lege plek ingedrukt, tik op <b>Wijzig</b>, <b>Voeg widget toe</b>, zoek <b>Scriptable</b> en kies een grootte. Alleen de grote toont elke bron met naam.</p></li>
+    <li><strong>Kies Weerwijs</strong><p>Hou de nieuwe widget ingedrukt, tik op <b>Wijzig widget</b> en kies bij <b>Script</b> voor Weerwijs. Voor een vaste plaats typ je bij <b>Parameter</b> een gemeente.</p></li>
+  </ol>`);
+  const knop = $('kopieer');
+  try {
+    const r = widgetCode ? null : await fetch('widget.txt', { cache: 'no-cache' });
+    if (r && !r.ok) throw new Error('widget.txt ' + r.status);
+    if (r) widgetCode = await r.text(); // vooraf laden: iOS laat kopiëren enkel toe vlak na de tik
+    knop.disabled = false; knop.textContent = 'Kopieer de widget';
+  } catch { knop.textContent = 'Laden lukte niet'; $('kopieermelding').textContent = 'Kijk of je internet hebt, sluit dit venster en open het opnieuw.'; }
+}
+async function kopieer() {
+  let gelukt = false;
+  try { await navigator.clipboard.writeText(widgetCode); gelukt = true; } catch {
+    const v = document.createElement('textarea'); v.value = widgetCode; v.readOnly = true; $('blad').append(v); v.select(); v.setSelectionRange(0, widgetCode.length);
+    try { gelukt = document.execCommand('copy'); } catch { /* melding hieronder */ } v.remove();
+  }
+  $('kopieer').textContent = gelukt ? 'Gekopieerd' : 'Kopieer de widget';
+  $('kopieermelding').textContent = gelukt ? 'Open nu Scriptable en plak.' : 'Kopiëren lukte niet. Probeer het nog eens.';
+}
+
 let gevonden = [];
 function plaatsenBlad() {
   openBlad(`<h2 id="bladkop">Plaatsen</h2>
@@ -355,6 +386,8 @@ document.addEventListener('click', (e) => {
     bewaarPlekken(); if (!staat.plekken.length) { beurt++; $('blad').close(); welkom(); } else { plaatsenBlad(); if (wasActief) laad(); else teken(); }
   }
   else if (d.doe === 'plaatsen') plaatsenBlad();
+  else if (d.doe === 'widget') widgetBlad();
+  else if (d.doe === 'kopieer') kopieer();
   else if (d.doe === 'sluit') $('blad').close();
   else if (d.doe === 'vernieuw') { const p = plek(); if (staat.scoreStatus === 'fout') doos.weg('score:' + sleutel(p)); laad(true); }
   else if (d.doe === 'hier') gebruikHier(k);

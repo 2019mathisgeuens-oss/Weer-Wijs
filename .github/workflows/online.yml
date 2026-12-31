@@ -30,6 +30,7 @@ jobs:
         run: |
           mkdir site
           cp -r index.html style.css app.js data.js weer.js beeld.js sw.js manifest.webmanifest gabarito.woff2 gabarito-LICENSE.txt icons site/
+          node scripts/maak-widget.mjs site
       - name: Metingen van het KMI ophalen
         id: kmi
         continue-on-error: true

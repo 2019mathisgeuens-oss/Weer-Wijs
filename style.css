@@ -126,6 +126,8 @@ input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--lijn);bor
 #resultaten{margin-top:6px}#resultaten p{padding:10px 0}.res{display:block;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--lijn)}.res strong,.res small{display:block}
 .plekken li{display:flex;align-items:center;gap:8px;padding:8px 0}.plekken li>div{flex:1}.plekken small{display:block;margin:3px 0 0 14px}.plekken strong{margin-left:14px}.weg{width:44px;height:44px;display:grid;place-items:center;color:var(--zacht)}
 .locfout{margin-top:12px}
+.naarwidget{padding-top:12px}.naarwidget .knop{margin:0}a.knop{text-decoration:none}.knop.blauw{background:var(--ink);color:var(--bg)}
+.stappen{counter-reset:s;margin-top:18px}.stappen li{counter-increment:s;position:relative;padding:0 0 20px 42px}.stappen li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--geel);color:#14202B;font:700 16px/28px Gabarito,sans-serif;text-align:center}.stappen strong{display:block}.stappen .knop{margin-top:8px}
 
 .welkom{min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom));margin-bottom:calc(-92px - env(safe-area-inset-bottom))}
 .beeld{flex:1;min-height:150px;position:relative;margin:0 -20px 18px}.welkom .tafereel{inset:0;top:0;width:100%;height:100%}.welkom h1{font-size:42px}.welkom p{margin:12px 0 10px;max-width:30em}
