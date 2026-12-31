@@ -9,7 +9,7 @@ export const VELDEN = {
 
 async function json(url, ms = 15000) {
   const r = await fetch(url, { signal: AbortSignal.timeout(ms) });
-  if (!r.ok) throw new Error(`${new URL(url).hostname} gaf fout ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(`${new URL(url).hostname} gaf fout ${r.status}`), { status: r.status });
   return r.json();
 }
 // Plaats afronden op ongeveer 1 km: genoeg voor het weer, en we sturen je exacte adres nergens heen.

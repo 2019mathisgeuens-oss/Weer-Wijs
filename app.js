@@ -72,7 +72,8 @@ async function laad(verplicht = false) {
     doos.schrijf('weer:' + k, staat.weer);
   } catch (e) {
     if (!zelfde()) return;
-    staat.fout = navigator.onLine === false ? 'Geen internet.' : 'De weergegevens konden niet geladen worden.';
+    staat.druk = e.status === 429;
+    staat.fout = navigator.onLine === false ? 'Geen internet.' : staat.druk ? 'De weerdienst kreeg te veel aanvragen van dit netwerk.' : 'De weergegevens konden niet geladen worden.';
     console.warn(e);
   }
   staat.bezig = false; teken();
@@ -138,7 +139,7 @@ function kleur(soort, nacht) {
 
 const chips = () => `<div class="chips" role="group" aria-label="Plaatsen">${staat.plekken.map((p, i) => `<button type="button" data-plek="${i}" ${i === staat.actief ? 'aria-current="true"' : ''}>${p.hier ? B.icoon('hier') : ''}${esc(plekNaam(p))}</button>`).join('')}<button type="button" class="rond" data-doe="plaatsen" aria-label="Plaatsen toevoegen of beheren">${B.icoon('plus')}</button></div>`;
 const laadScherm = () => `<header class="lucht laag">${chips()}<h1>Even kijken wat de bronnen zeggen</h1><p>We vragen de voorspelling op bij ${W.BRONNEN.length} weerdiensten.</p><div class="balk" role="progressbar" aria-label="Laden"></div></header>`;
-const foutScherm = () => `<header class="lucht laag">${chips()}<h1>${esc(staat.fout || 'Er is geen recente voorspelling.')}</h1><p>Kijk of je gsm internet heeft en probeer opnieuw.</p><button type="button" class="knop geel" data-doe="vernieuw">Opnieuw proberen</button></header>`;
+const foutScherm = () => `<header class="lucht laag">${chips()}<h1>${esc(staat.fout || 'Er is geen recente voorspelling.')}</h1><p>${staat.druk ? 'Schakel over van wifi naar mobiel internet, of omgekeerd, en probeer opnieuw.' : 'Kijk of je gsm internet heeft en probeer opnieuw.'}</p><button type="button" class="knop geel" data-doe="vernieuw">Opnieuw proberen</button></header>`;
 const meter = (z) => `<span class="meter n${z.niveau}" aria-hidden="true"><i></i><i></i><i></i></span>`;
 
 function vandaagScherm(r) {
